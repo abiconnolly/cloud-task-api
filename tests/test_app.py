@@ -20,13 +20,13 @@ def test_health(client):
 
 def test_create_task(client):
     response = client.post("/tasks", json={
-        "title": "Prepare Amazon application",
+        "title": "Write API documentation",
         "priority": "high",
         "status": "todo"
     })
     assert response.status_code == 201
     data = response.get_json()
-    assert data["title"] == "Prepare Amazon application"
+    assert data["title"] == "Write API documentation"
     assert data["priority"] == "high"
 
 def test_create_task_requires_title(client):
